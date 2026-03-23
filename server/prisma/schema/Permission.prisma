@@ -1,0 +1,13 @@
+model Permission {
+  id          String  @id @default(uuid(7)) @db.Uuid
+  name        String  @unique
+  description String  @default("")
+  isCrud      Boolean @default(false)
+
+  // Timestamp
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  // Relations
+  rolePermissions RolePermission[]
+}
